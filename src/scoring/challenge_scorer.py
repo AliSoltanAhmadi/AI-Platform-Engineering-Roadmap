@@ -21,6 +21,7 @@ DEFAULT_NORMALIZATION = {
     "collapse_whitespace": True,
     "parser": "shell_tokens",
 }
+MAX_ANSWER_LENGTH = 4096
 
 
 class ChallengeScorer:
@@ -32,6 +33,12 @@ class ChallengeScorer:
         rules = {**DEFAULT_NORMALIZATION, **(normalization or {})}
         if rules.get("parser") != "shell_tokens":
             return ScoreResult(False, "unsupported_parser", "The challenge scoring configuration is invalid.")
+        if isinstance(answer, str) and len(answer) > MAX_ANSWER_LENGTH:
+            return ScoreResult(
+                False,
+                "answer_too_long",
+                f"The answer is too long (maximum {MAX_ANSWER_LENGTH} characters).",
+            )
 
         normalized = self._normalize(answer, rules)
         if not normalized:
