@@ -84,6 +84,7 @@ jobs:
       - run: >-
           python -m pytest -q tests/unit/test_e2e_session_persistence.py
           tests/unit/test_cli_smoke.py tests/unit/test_t015_beginner_ux.py
+          tests/unit/test_mvp_onboarding_slo.py
 
   release-package:
     name: Build release package only after green gates

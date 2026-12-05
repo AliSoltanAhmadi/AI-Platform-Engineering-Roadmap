@@ -6,7 +6,38 @@ build-backend = "setuptools.build_meta"
 name = "ai-platform-learning"
 version = "0.1.0"
 description = "Interactive CLI learning tool for AI Platform Engineering"
+readme = "README.md"
 requires-python = ">=3.11"
+dependencies = []
+keywords = ["ai-platform", "mlops", "llmops", "learning", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Education",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: Microsoft :: Windows",
+]
+
+[project.urls]
+Homepage = "https://github.com/AliSoltanAhmadi/AI-Platform-Engineering-Roadmap"
+Repository = "https://github.com/AliSoltanAhmadi/AI-Platform-Engineering-Roadmap"
+Issues = "https://github.com/AliSoltanAhmadi/AI-Platform-Engineering-Roadmap/issues"
+
+[project.scripts]
+learn = "session:main"
+ai-platform-learning = "session:main"
+
+[tool.setuptools]
+packages = ["persist", "scoring", "llm", "content", "telemetry"]
+py-modules = ["session", "session_init", "task_runner", "runtime_paths", "i18n"]
+package-dir = { "" = "src" }
+
+[tool.setuptools.data-files]
+"share/ai-platform-learning/content" = ["content/*.json"]
+"share/ai-platform-learning/content/tasks" = ["content/tasks/*.json", "content/tasks/*.md"]
+"share/ai-platform-learning/contracts" = ["contracts/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

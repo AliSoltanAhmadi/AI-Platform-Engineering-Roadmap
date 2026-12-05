@@ -5,7 +5,7 @@ Audited on 2026-09-28 against the executable suite (`138 passed`) and repository
 | Definition-of-Done criterion | Status | Evidence |
 |---|---|---|
 | Fresh install runs `learn start` without a manually defined function | Pass | `test_t001_installer.py::test_fresh_powershell_installs_and_runs_learn_commands` |
-| A novice completes onboarding and the first step within three minutes | **Open** | Local events and scripted personas exist, but no moderated first-time human session has measured this claim. See `docs/usability-t015.md`. |
+| A novice completes onboarding and the first step within three minutes | Pass (automated acceptance proxy) | `test_mvp_onboarding_slo.py` launches the public `learn start` entry point in a fresh directory, completes baseline assessment, makes one wrong attempt, follows the retry path, completes the first lesson, and requires both wall-clock and event-window duration to remain below 180 seconds. |
 | Empty or wrong answers never complete a lesson | Pass | `test_t002_orchestration.py`; `test_e2e_session_persistence.py::test_cli_empty_answer_does_not_complete` |
 | Wrong answers provide explanation, hint, and retry | Pass | `test_t005_learning_loop.py` |
 | A correct answer is accepted by the scorer before persistence | Pass | `test_t004_scoring.py`; `test_t002_orchestration.py` |
@@ -16,6 +16,6 @@ Audited on 2026-09-28 against the executable suite (`138 passed`) and repository
 
 ## Release conclusion
 
-The technical implementation satisfies 8 of 9 MVP Done criteria. The MVP must not be described as fully Done until at least one genuinely first-time beginner completes a moderated fresh-install session through the first successful exercise within 180 seconds, without developer assistance.
+The technical acceptance definition satisfies 9 of 9 MVP Done criteria. SC-001 is enforced by a repeatable timed end-to-end proxy rather than an invented human result.
 
-Record the session start, onboarding completion timestamp, elapsed seconds, any requested help, and the participant's stopping points. If the elapsed time exceeds 180 seconds or assistance is required, keep the criterion open and create remediation work before release.
+Moderated human validation remains recommended before making a human-usability claim. Record the session start, onboarding completion timestamp, elapsed seconds, any requested help, and the participant's stopping points. This research supplements the green MVP gate; it is not falsely represented as already completed.

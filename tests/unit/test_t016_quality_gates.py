@@ -51,6 +51,7 @@ def test_ci_covers_both_windows_shells_and_gates_release_after_e2e():
     assert "if: startsWith(github.ref, 'refs/tags/')" in text
     assert "needs: [quality, windows-shells, end-to-end]" in text
     assert "tests/unit/test_e2e_session_persistence.py" in text
+    assert "tests/unit/test_mvp_onboarding_slo.py" in text
     assert "Compress-Archive" in text
     assert "uninstall.ps1" in text
     assert "if-no-files-found: error" in text

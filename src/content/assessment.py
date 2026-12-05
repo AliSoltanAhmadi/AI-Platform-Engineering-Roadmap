@@ -6,8 +6,10 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from runtime_paths import asset_path
 
-DEFAULT_ASSESSMENT_PATH = Path(__file__).resolve().parents[2] / "content" / "assessments.json"
+
+DEFAULT_ASSESSMENT_PATH = asset_path("content", "assessments.json")
 
 
 class AssessmentContentError(ValueError):

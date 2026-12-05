@@ -6,11 +6,11 @@ import json
 from pathlib import Path
 
 from content.lesson_loader import LessonLoader
+from runtime_paths import asset_path
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_LEVELS_PATH = PROJECT_ROOT / "content" / "levels.json"
-DEFAULT_TASKS_DIR = PROJECT_ROOT / "content" / "tasks"
+DEFAULT_LEVELS_PATH = asset_path("content", "levels.json")
+DEFAULT_TASKS_DIR = asset_path("content", "tasks")
 
 
 class LevelLoader:

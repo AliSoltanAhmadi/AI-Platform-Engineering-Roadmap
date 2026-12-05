@@ -7,8 +7,10 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from runtime_paths import asset_path
 
-DEFAULT_KNOWLEDGE_PATH = Path(__file__).resolve().parents[2] / "content" / "knowledge-base.json"
+
+DEFAULT_KNOWLEDGE_PATH = asset_path("content", "knowledge-base.json")
 MAX_QUERY_LENGTH = 300
 TOKEN_PATTERN = re.compile(r"[^\W_]+", re.UNICODE)
 STOP_WORDS = {

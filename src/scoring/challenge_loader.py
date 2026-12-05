@@ -6,10 +6,12 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from runtime_paths import asset_path
+
 from scoring.challenge_scorer import ChallengeScorer, ScoreResult
 
 
-DEFAULT_CHALLENGES_PATH = Path(__file__).resolve().parents[2] / "content" / "challenges.json"
+DEFAULT_CHALLENGES_PATH = asset_path("content", "challenges.json")
 
 
 @dataclass(frozen=True)

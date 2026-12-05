@@ -13,6 +13,22 @@ Core learning works offline. No account, cloud model, browser, or external API i
 
 ## Install
 
+After the first public release, the shortest supported launch methods are:
+
+```powershell
+# Install from PyPI
+python -m pip install ai-platform-learning
+learn start
+
+# Run an isolated copy from PyPI without installing it permanently
+uvx ai-platform-learning start
+
+# Run the npm package (Python 3.11+ is still required locally)
+npx ai-platform-learning start
+```
+
+Until version `0.1.0` is published, use the repository installer below.
+
 Open PowerShell in the repository directory:
 
 ```powershell

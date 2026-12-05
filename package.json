@@ -1,0 +1,32 @@
+{
+  "name": "ai-platform-learning",
+  "version": "0.1.0",
+  "description": "Interactive local CLI for learning AI Platform Engineering, MLOps, and LLMOps",
+  "license": "UNLICENSED",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AliSoltanAhmadi/AI-Platform-Engineering-Roadmap.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AliSoltanAhmadi/AI-Platform-Engineering-Roadmap/issues"
+  },
+  "homepage": "https://github.com/AliSoltanAhmadi/AI-Platform-Engineering-Roadmap#readme",
+  "keywords": ["ai-platform", "mlops", "llmops", "learning", "cli"],
+  "bin": {
+    "ai-platform-learning": "npm/bin/learn.js"
+  },
+  "files": [
+    "npm/bin/learn.js",
+    "src/**/*.py",
+    "content/**/*",
+    "contracts/**/*",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

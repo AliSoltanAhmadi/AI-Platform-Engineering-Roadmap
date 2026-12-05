@@ -2,13 +2,10 @@
 """Display a task and return the learner's free-response answer."""
 from pathlib import Path
 
+from runtime_paths import asset_path
 
-DEFAULT_TASK_PATH = (
-    Path(__file__).resolve().parent.parent
-    / "content"
-    / "tasks"
-    / "beginner_first_task.md"
-)
+
+DEFAULT_TASK_PATH = asset_path("content", "tasks", "beginner_first_task.md")
 DEFAULT_FA_TASK_PATH = DEFAULT_TASK_PATH.with_name("beginner_first_task.fa.md")
 
 
